@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/648b5b222a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Bubblegum+Sans&family=Bungee&family=Fredoka:wght@300..700&family=Kablammo&family=Lora:ital,wght@0,400..700;1,400..700&family=Luckiest+Guy&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- REQUIREMENTS
+    ACCOUNT SUMMARY:
+        User Name
+        User Group Name
+        Balance of Checking Account
+        Balance of Savings Account
+        Current Goal
+            Option to change goal
+            image of goal (i.e. Backpack)
+            Cost of item
+            If user doesn't have enough money for goal:
+                Amount still needed to reach goal
+                Encouraging phrase (random)
+            If user has enough money to purchase goal:
+                Buy Now button
+                Congratulatory Statement
+    CHECKING ACCOUNT:
+        List of transactions
+        Option to move money to savings account
+    SAVINGS ACCOUNT:
+        List of transactions
+        Option to move money to savings account
+    TRANSFERS:
+        Form with:
+            dropdown from account (savings/checking)
+            dropdown to account (savings/checking)
+        Send to a friend form:
+            drop from account (savings/checking)
+            send to name field (text: first name)
+            send to code field (number: friend's code)
+    EARN MONEY
+        mockup with buttons representing different ways to earn money
+            Daily Log-in
+            Publish a story
+            Leave a comment on someone else's story
+ 
+
+
+-->
+
+<!--NAVBAR-->
+<nav class="d-flex navbar navbar-expand-lg sticky-top bg-white shadow-sm">
+    <div class="container-fluid d-flex justify-content-between">
+      <a class="navbar-brand gradient-text fun_accent" href="#">MyBank</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="fa-solid fa-user fun"></i></a>
+          </li>
+        
+        </ul>
+      </div>
+    </div>
+  </nav>
+<div class="container mt-5">
+   
+    <!--MINI PROFILE-->
+    <div class="row">
+        <div class="d-flex col-lg-12 col-11 mini_profile gap-3 mb-5 align-items-center bg-white p-4 rounded-3 mx-auto shadow-lg flex-lg-row flex-column text-lg-start text-center" >
+        <div class="avatar shadow"><img src="https://static.vecteezy.com/system/resources/previews/054/798/248/non_2x/cute-cartoon-girl-character-standing-happily-in-a-bright-yellow-sweater-and-brown-pants-against-a-soft-transparent-background-cute-girl-happy-cartoon-character-3d-isolated-on-transparent-background-free-png.png"></div>
+        <div class="d-flex flex-column mini_profile_text content-align-center justify-content-middle">
+            <h2 id="rosalie">Welcome Back, <span class="fun_accent">Veronica!</span></h4>
+            <small><strong>Group Name:</strong> Trestle Glen Afterschool Program</small>
+            <small ><strong>Account Number:</strong> <span id="account_number"></span><i id="view_account" class="fa-solid fa-eye mx-2"></i></small>
+        </div>
+        
+    </div>
+    </div>
+    <!--ICON MENU-->
+    <ul class="nav nav-pills mb-3 d-flex justify-content-lg-between justify-content-center gap-2 icon_menu" id="pills-tab" role="tablist">
+      <li class="nav-item col-lg-2 col-5" role="presentation">
+        <button id ="account_summary_button" class="nav-link active bg-light rounded shadow-sm w-100" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true"><p>Account</p><img src="/assets/wallet.png" id = 'account_image'><p>Summary</p></button>
+      </li>
+      <li class="nav-item col-lg-2 col-5" role="presentation">
+        <button class="nav-link bg-light rounded shadow-sm w-100 " id="pills-transfer-tab" data-bs-toggle="pill" data-bs-target="#pills-transfer" type="button" role="tab" aria-controls="pills-transfer" aria-selected="false"><p>Transfer</p><div id="trans_icon_bg" class="d-flex justify-content-center"><img id = 'transfer_img' src = "/assets/transfer.PNG"></div><p>Money</p></button>
+      </li>
+      <li class="nav-item col-lg-2 col-5" role="presentation">
+        <button id="savings_menu" class="nav-link bg-light rounded shadow-sm w-100" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false"><p>Saving</p><img id ="savings_img" src = "/assets/piggy.png"><p>Goals</p></button>
+      </li>
+      <li class="nav-item col-lg-2 col-5" role="presentation">
+        <button class="nav-link bg-light rounded shadow-sm w-100" id="pills-disabled-tab" data-bs-toggle="pill" data-bs-target="#pills-disabled" type="button" role="tab" aria-controls="pills-disabled" aria-selected="false" ><p>Earn</p><img src="/assets/money.png" id = 'earn_image'><p>Money</p></button>
+      </li>
+    </ul>
+  <div class="tab-content" id="pills-tabContent">
+    <!--begin account summary tab-->
+    <div class="tab-pane fade show active pb-5" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+
+    <!--ACCOUNT SUMMARY-->
+    <div class="container">
+    <div class="mt-5 row justify-content-lg-between justify-content-center gap-2 gap-lg-0">
+      <div class="col-lg-6 col-12 pe-lg-5 ps-0">
+        <div class="bg-dark text-light rounded-pill shadow-lg p-4 text-center summary_card" id="checking_summary">
+            <h3 class="basic_title">
+              <img src='/assets/wallet.png' style="width: 50px"> Checking Account
+            </h3>
+            <h2 id="checking_amt" class="checking_amt amounts"></h2>
+            <small>Available to spend</small>
+        </div>
+        </div>
+        <div class="col-lg-6 col-12 ps-lg-5 pe-0">
+        <div class="bg-dark text-light rounded-pill shadow-lg p-4 text-center summary_card" id ="savings_summary">
+            <h3 class="basic_title">
+              <img src='/assets/piggy.png' style="width: 50px">Savings Account
+            </h3>
+            <h2 id="savings_amt" class="savings_amt amounts"></h2>
+            <small>Saving for my goals!</small>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+    <!--SAVINS GOAL-->
+    <div class="row my-5 mb-5 justify-content-lg-between justify-content-center gap-2" id="savingsFacts_parent">
+        <div class="col-lg-7 col-11 bg-white rounded shadow-lg p-4 d-flex justify-content-lg-between d-flex flex-column flex-lg-row">
+          <div class="d-flex col-lg-5 col-12">
+            <div class="d-flex flex-column my-auto">
+              <div id="goal_background">
+              <img id="goal-img" class="rounded goal_img" src="https://twokidsandadog.com/cdn/shop/files/IMG_6884.png?v=1736634827">
+              </div>
+            </div>
+           
+
+        </div>
+           <div class="d-flex flex-column text-center content-align-center justify-content-between col-lg-7 col-12 p-4" id="goal_parent">
+            <h3 class="basic_title mb-lg-0 mb-3" id="savingsgoaltext">
+              I'm Saving For: <br>
+              <span id="savings_goal" class="fun_accent">Backpack</span>
+            </h3>
+            
+            <div class="savings_progress d-flex justify-content-center w-100" id="savings_progress_cont">
+              <h5 class="savings_amt text-center">
+                $5 </h5><h5>/</h5><h5 id="goal_price">$9
+              </h5>
+            </div>
+                <div class="progress_bar mx-3 mb-lg-0 mb-3" id="progress_bar_cont">
+                  <div class="progress rounded-pill " role="progressbar" aria-label="Info striped example" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                      <div id="progress_bar" class="progress-bar progress-bar-striped bg-info rounded-pill"></div>
+                    </div>
+              </div>
+                <div class="savings_info p-3 mb-lg-0 mb-3" id="savings_goals_box">
+                  <p>You're <span id="percent"></span> of the way there! Keep saving!</p>
+                  <p>Only <span id="goal_amt_remaining"></span> to go!</p>
+                  
+              </div>
+              <button id="change_btn" class="btn text-white p-3 shadow-lg" data-bs-toggle="modal" data-bs-target="#savingsGoalModal">Change Goal</button>
+            </div>
+           
+            
+
+        </div>
+        <div class="col-lg-4 col-11 bg-light rounded shadow-sm pb-5 d-flex flex-column justify-content-between" id="funFacts_parent">
+          <div class="card-header d-flex text-center align-items-center text-white justify-content-center mt-4 " >
+            <h3>Fun <span class="mx-2" id="fun_facts_accent">$$$</span> Facts</h3>
+          </div>
+         
+            <div class="fun_facts d-flex flex-column align-items-center m-4 text-center justify-content-between p-3 rounded text-white">
+              <img id="fun_facts_img" class="mb-3" src="/assets/money (1).gif">
+            <h5 id="fun_facts" class=""></h5>
+          
+            </div>
+            <button class="btn btn-light w-75 mx-auto mb-3 p-3 shadow-lg" id="fun_facts_btn" onclick="moneyFacts()">Another!</button>
+          
+        </div>
+        </div>
+
+    <!--TRANSACTIONS-->
+    <div class="row">
+        <div class="col-12 bg-white rounded shadow-lg p-4">
+            <h3 class="basic_title">Transactions</h3>
+            <!--TABBED CONTENT-->
+            <ul class="nav mb-3 gap-3" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="pills-checking-tab" data-bs-toggle="pill" data-bs-target="#pills-checking" type="button" role="tab" aria-controls="pills-checking" aria-selected="true"><img src='/assets/wallet.png'> Checking</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="pills-savings-tab" data-bs-toggle="pill" data-bs-target="#pills-savings" type="button" role="tab" aria-controls="pills-savings" aria-selected="false"><img src='/assets/piggy.png'>Savings</button>
+                </li>
+                
+              </ul>
+              <!--checking content-->
+              <div class="tab-content" id="pills-tabContent">
+                <div class="tab-pane fade show active" id="pills-checking" role="tabpanel" aria-labelledby="pills-checking-tab" tabindex="0">
+                   <!--TRANSACTION CARD-->
+                    <div class="card mb-3">
+                      
+                        <div class="row g-0">
+                        <div class="col-12">
+                            <div class="card-body card-trans rounded">
+                              <div id="checking_transactions">
+                                
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      </div>
+
+
+                </div>
+                <!--SAVINGS TRANSACTIONS-->
+                <div class="tab-pane fade" id="pills-savings" role="tabpanel" aria-labelledby="pills-savings-tab" tabindex="0">
+                    <!--SAVINGS TRANSACTION CARD-->
+                    <div class="card mb-3">
+                      
+                      <div class="row g-0">
+                      <div class="col-12">
+                          <div class="card-body  card-trans rounded">
+                            <div id="savings_transactions">
+                              
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+
+
+                </div>
+               
+              </div>
+
+        </div>
+    </div>
+   
+    
+<!--end account summary tab-->
+  </div>
+<!--begin transfer money tab-->
+  <div class="tab-pane fade" id="pills-transfer" role="tabpanel" aria-labelledby="pills-transfer-tab" tabindex="0">
+    <div class="container my-5">
+      <div class="row d-flex justify-content-lg-between justify-content-center gap-3">
+        <div class="col-lg-5 col-11 bg-white rounded shadow-lg p-4">
+    <form id = 'transferForm'>
+      <h3 class="text-center my-2">Transfer Money</h3>
+      <div class="alert alert-danger alert-dismissible fade show" id="trans_alert" role="alert" style="display: none;">
+        <strong>Uh-Oh!</strong> <span id="trans_error_message"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+        <div class="mb-3">
+          <label for="transferFrom" class="form-label">Transfer Money From</label>
+          <select class="form-select" aria-label="Default select example" id="transferFrom">
+            <option selected value="default">Transfer From...</option>
+            <option value="checking">Checking (<span class="checking_amt"></span>)</option>
+            <option value="savings">Savings (<span class="savings_amt"></span>)</option>
+          </select>
+
+          <label for="transferTo" class="form-label">Transfer Money To</label>
+          <select class="form-select" aria-label="Default select example" id="transferTo">
+            <option selected>Transfer To...</option>
+            <option value="checking">Checking (<span class="checking_amt"></span>)</option>
+            <option value="savings">Savings (<span class="savings_amt"></span>)</option>
+          </select>
+
+          <label for="amount" class="form-label">Amount</label>
+          <input type="number" class="form-control" id="amount" aria-describedby="amount">
+         
+        </div>
+        <button type="button" class="btn btn-trans p-3 rounded shadow-lg text-white w-100" onclick="transfer()" id ='trans_butt' >Transfer</button>
+      
+     
+
+    </form>
+        </div>
+    
+
+
+        <div class="col-lg-5 col-11 bg-white shadow-lg rounded p-4">
+    <form id = 'sendFriend'>
+      <h3 class="text-center my-2">Send Money</h3>
+      <div class="alert alert-danger alert-dismissible fade show" id="send_alert" role="alert" style="display: none;">
+        <strong>Uh-Oh!</strong> <span id="send_error_message"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    
+        <div class="mb-3">
+          <label for="sendFrom" class="form-label">Send Money From</label>
+          <select class="form-select" aria-label="Default select example" id="sendFrom">
+            <option selected>Send From...</option>
+            <option value="checking">Checking (<span class="checking_amt"></span>)</option>
+            <option value="savings">Savings (<span class="savings_amt"></span>)</option>
+          </select>
+          </div>
+          <div class="mb-3">
+          <label for="send_name" class="form-label">Send Money to:</label>
+          <div id="send_name_help" class="form-text">Enter friend's username</div>
+          <input type="text" class="form-control" id="send_name">
+          
+          </div>
+          
+        
+          
+          <div class="mb-3">
+          <label for="amount" class="form-label">Amount</label>
+          <input type="number" class="form-control" id="send_amount" aria-describedby="amount">
+          </div>
+        
+        <button type="button" class="btn btn-trans p-3 rounded shadow-lg text-white w-100" id="send_butt" onclick="sendMoney()">Send!</button>
+      
+     
+
+    </form>
+        </div>
+      </div>
+    </div>
+<!--end transfer money tab-->
+  </div>
+  <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">...</div>
+  <div class="tab-pane fade" id="pills-disabled" role="tabpanel" aria-labelledby="pills-disabled-tab" tabindex="0">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+         
+          <th scope="col">Action</th>
+          <th scope="col">Worth</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Daily Login</td>
+          <td>$2</td>
+          <td><button type="button" class="btn btn-warning" id="action1" onclick="earnMoney(2,this.id, 'Daily Login')">Apply</button></td>
+        </tr>
+        <tr>
+          <td>Login 5 Days in a Row Bonus</td>
+          <td>$6</td>
+          <td><button type="button" class="btn btn-warning" id="action2" onclick="earnMoney(6,this.id, '5 Day Login Bonus')">Apply</button></td>
+        </tr>
+        <tr>
+          <td>Create Journal Entry</td>
+          <td>$5</td>
+          <td> <button type="button" class="btn btn-warning" id="action3" onclick="earnMoney(5,this.id, 'Created Journal Entry')">Apply</button></td>
+        </tr>
+        <tr>
+          <td>Create Public Writing Entry</td>
+          <td>$6</td>
+          <td> <button type="button" class="btn btn-warning" id="action4" onclick="earnMoney(6,this.id, 'Published Writing')">Apply</button></td>
+        </tr>
+        <tr>
+          <td>Leave Comment on Friend's Writing</td>
+          <td>$1</td>
+          <td> <button type="button" class="btn btn-warning" id="action5"  onclick="earnMoney(1,this.id, `Commented on Friend's Writing`)">Apply</button></td>
+        </tr>
+        <tr>
+          <td>Revise Writing</td>
+          <td>$1</td>
+          <td> <button type="button" class="btn btn-warning" id="action6" onclick="earnMoney(1,this.id, 'Revised Writing')">Apply</button></td>
+        </tr>
+
+      </tbody>
+    </table>
+    
+   
+
+
+  </div>
+</div>
+</div>
+
+<!--SAVINGS GOAL MODAL-->
+<!-- Button trigger modal -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="savingsGoalModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content d-flex">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 flex-grow-1 text-center" id="exampleModalLabel">
+          Select a new Goal
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" >
+        <form class="select_goal row d-flex gap-2 justify-content-center" id="product_list">
+       
+        </form>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn text-white p-3 shadow-lg gradbutton" data-bs-dismiss="modal" onclick="select_goal()">Select</button>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--SCRIPTS SECTION-->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>    
+<script src="kidBankScripts.js"></script>    
+</body>
+</html>
